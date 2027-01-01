@@ -22,23 +22,29 @@ a { color: inherit; }
 .camera { position: relative; margin-top: 1rem; max-width: 30rem; }
 .camera video, .camera canvas { width: 100%; display: block; }
 .camera canvas { position: absolute; inset: 0; height: 100%; }
-.cam-bar, #cam-stop { display: none; }
+.cam-bar, .cam-buttons, .cam-buttons button { display: none; }
 
-/* สายตาเลือนราง: ตอนส่องกล้อง ภาพกล้องเต็มจอ เลขตัวใหญ่ด้านบน ข้อความบอกทิศด้านล่าง ปุ่มหยุดใหญ่ */
-body.lowvision.scanning { overflow: hidden; }
-body.lowvision.scanning .camera {
+/* สายตาเลือนราง (body.camfull ใส่โดย app.js): ภาพกล้องเต็มจอ ข้อความตัวใหญ่ด้านบน ข้อความบอกทิศด้านล่าง ปุ่มใหญ่ล่างสุด
+   ใช้ทั้งตอนส่องกล้อง (scanning) และตอนจัดภาพก่อนถ่ายทั้งแผง (boardview) */
+body.camfull { overflow: hidden; }
+body.camfull .camera {
   position: fixed; inset: 0; z-index: 10; margin: 0; max-width: none; background: #000;
 }
-body.lowvision.scanning .camera video,
-body.lowvision.scanning .camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-body.lowvision.scanning .cam-bar {
+body.camfull .camera video,
+body.camfull .camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+body.camfull .cam-bar {
   display: block; position: absolute; left: 0; right: 0; z-index: 11; padding: .4rem .8rem;
   background: rgba(0, 0, 0, .78); color: #ffd400; text-align: center; font-weight: bold;
 }
-body.lowvision.scanning .cam-top { top: 0; font-size: clamp(1.7rem, 7.5vw, 4rem); letter-spacing: .05em; min-height: 1.3em; }
-body.lowvision.scanning .cam-bottom { bottom: 5.6rem; font-size: clamp(1.2rem, 5vw, 2.2rem); color: #fff; }
-body.lowvision.scanning #cam-stop {
-  display: block; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 12;
-  min-height: 4.2rem; font-size: 1.6rem; font-weight: bold; background: #9b1c1c; border: 3px solid #fff;
+body.camfull .cam-top { top: 0; font-size: clamp(1.7rem, 7.5vw, 4rem); letter-spacing: .05em; min-height: 1.3em; }
+body.camfull .cam-bottom { bottom: 5.6rem; font-size: clamp(1.2rem, 5vw, 2.2rem); color: #fff; }
+body.camfull .cam-buttons {
+  display: flex; gap: 1rem; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 12;
 }
+body.camfull .cam-buttons button {
+  flex: 1; min-height: 4.2rem; font-size: 1.6rem; font-weight: bold; border: 3px solid #fff;
+}
+body.camfull.scanning #cam-stop { display: block; background: #9b1c1c; }
+body.camfull.boardview #cam-shoot { display: block; background: #1b6b2e; }
+body.camfull.boardview #cam-cancel { display: block; background: #444; }
 .cam-bar span:empty { display: none; }
