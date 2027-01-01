@@ -48,3 +48,8 @@ body.camfull.scanning #cam-stop { display: block; background: #9b1c1c; }
 body.camfull.boardview #cam-shoot { display: block; background: #1b6b2e; }
 body.camfull.boardview #cam-cancel { display: block; background: #444; }
 .cam-bar span:empty { display: none; }
+
+/* จอสัมผัส (มือถือ แท็บเล็ต) ไม่มีปุ่ม Alt ซ่อนคำบอกปุ่มลัด โปรแกรมอ่านหน้าจอจะได้ไม่อ่าน ปุ่มลัดบนคอมยังใช้ได้ */
+@media (hover: none), (pointer: coarse) {
+  .key { display: none; }
+}
