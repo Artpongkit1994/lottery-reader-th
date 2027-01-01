@@ -1,29 +1,46 @@
 // service worker ของเว็บส่องเลขสลาก
 // 1. เก็บไฟล์ไว้ในเครื่อง โหลดครั้งแรกแล้วใช้ต่อได้แม้ไม่มีอินเทอร์เน็ต
 // 2. เติมหัว COOP/COEP ให้ทุกไฟล์ เพราะ GitHub Pages ตั้งหัวเองไม่ได้ ตัวอ่านเลขจะได้ใช้หลายเธรด
-// build.mjs ใส่ VERSION และ FILES ให้ทุกครั้งที่สร้างใหม่ เบราว์เซอร์จึงรู้ว่ามีรุ่นใหม่
-const VERSION = 'd417695e8d3c';
-const FILES = ["./","THIRD_PARTY_NOTICES.txt","js/app.js","js/ocr-worker.js","manifest.webmanifest","models/PP-OCRv6_tiny_det.tar","models/PP-OCRv6_tiny_rec.tar","ort/ort-wasm-simd-threaded.mjs","ort/ort-wasm-simd-threaded.wasm","style.css","zxing/zxing_reader.wasm"];
-const CACHE = 'lotto-' + VERSION;
+// build.mjs ใส่ VERSION และ FILES (ชื่อไฟล์ -> รหัสเนื้อไฟล์) ให้ทุกครั้งที่สร้างใหม่
+// เวลามีรุ่นใหม่ โหลดใหม่เฉพาะไฟล์ที่เปลี่ยน ไฟล์ใหญ่ที่ไม่เปลี่ยน (ตัวอ่านเลข โมเดล) ใช้ของเดิมต่อ
+const VERSION = 'b18c43f6c4dc';
+const FILES = {"THIRD_PARTY_NOTICES.txt":"b04a210dbb","./":"b4343f5b43","js/app.js":"e72eb2bdd3","js/ocr-worker.js":"2028a4abed","manifest.webmanifest":"399b951b60","models/PP-OCRv6_tiny_det.tar":"1393069136","models/PP-OCRv6_tiny_rec.tar":"4c8318eb49","ort/ort-wasm-simd-threaded.mjs":"15c3086f3c","ort/ort-wasm-simd-threaded.wasm":"2d9c0f24c8","style.css":"0993a06f74","zxing/zxing_reader.wasm":"29189ae825"};
+const CACHE = 'lotto-files';
+
+const scope = () => self.registration.scope;
+const pathOf = (url) => {
+  const rel = url.href.startsWith(scope()) ? url.href.slice(scope().length).split(/[?#]/)[0] : null;
+  return rel === '' || rel === 'index.html' ? './' : rel;
+};
+const keyOf = (path) => new URL(path, scope()).href + '?v=' + FILES[path];
 
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
+    // ลบแคชแบบเก่า (รุ่นก่อนใช้ชื่อ lotto-<รุ่น>) และไฟล์ที่ไม่ใช่รุ่นปัจจุบัน
     for (const k of await caches.keys()) if (k.startsWith('lotto-') && k !== CACHE) await caches.delete(k);
+    const cache = await caches.open(CACHE);
+    const keep = new Set(Object.keys(FILES).map(keyOf));
+    for (const req of await cache.keys()) if (!keep.has(req.url)) await cache.delete(req);
     await self.clients.claim();
   })());
 });
+
+async function fetchAndStore(path) {
+  const res = await fetch(new URL(path, scope()).href, { cache: 'no-cache' });
+  if (res.ok && res.type === 'basic') await (await caches.open(CACHE)).put(keyOf(path), res.clone());
+  return res;
+}
 
 // หน้าเว็บขอให้เก็บไฟล์ที่ยังไม่มีให้ครบ (ทำหลังหน้าเว็บโหลดเสร็จ จะได้ไม่โหลดซ้ำซ้อน)
 self.addEventListener('message', (e) => {
   if (e.data !== 'fill') return;
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    for (const f of FILES) {
-      const url = new URL(f, self.registration.scope).href;
-      if (!(await cache.match(url, { ignoreSearch: true }))) {
-        try { await cache.add(url); } catch { /* ลองใหม่ครั้งหน้า */ }
+    for (const path of Object.keys(FILES)) {
+      if (!(await cache.match(keyOf(path)))) {
+        try { await fetchAndStore(path); } catch { /* ลองใหม่ครั้งหน้า */ }
       }
     }
   })());
@@ -45,18 +62,25 @@ self.addEventListener('fetch', (e) => {
   if (req.cache === 'only-if-cached' && req.mode !== 'same-origin') return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const key = url.pathname.endsWith('/') ? url.href : req;
-    let res = await cache.match(key, { ignoreSearch: true });
-    if (!res) {
+    const path = pathOf(url);
+    // หน้าเว็บ: ขอจากเน็ตก่อน จะได้รุ่นล่าสุดเสมอ ถ้าไม่มีเน็ตใช้ของที่เก็บไว้
+    if (req.mode === 'navigate') {
       try {
-        res = await fetch(req);
-        if (res.ok && res.type === 'basic') cache.put(key, res.clone());
+        const res = await fetch(req, { cache: 'no-cache' });
+        if (res.ok && path === './' && FILES['./']) cache.put(keyOf('./'), res.clone());
+        return isolate(res);
       } catch (err) {
-        // ไม่มีอินเทอร์เน็ตและยังไม่เคยเก็บไฟล์นี้
-        if (req.mode === 'navigate') res = await cache.match(new URL('./', self.registration.scope).href);
-        if (!res) throw err;
+        const old = (await cache.match(keyOf('./'))) || (await cache.match(new URL('./', scope()).href, { ignoreSearch: true }));
+        if (old) return isolate(old);
+        throw err;
       }
     }
-    return isolate(res);
+    // ไฟล์ของเว็บ: ใช้ของที่เก็บไว้ถ้าตรงรุ่น ไม่งั้นโหลดใหม่แล้วเก็บ
+    if (path && FILES[path]) {
+      const hit = await cache.match(keyOf(path));
+      if (hit) return isolate(hit);
+      return isolate(await fetchAndStore(path));
+    }
+    return isolate(await fetch(req));
   })());
 });
