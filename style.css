@@ -1,0 +1,20 @@
+:root { color-scheme: light dark; font-family: Tahoma, "Noto Sans Thai", sans-serif; }
+body { margin: 0; background: Canvas; color: CanvasText; }
+main { max-width: 52rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.8rem; margin: .2rem 0 .6rem; }
+#status { font-size: 1.15rem; min-height: 1.5em; }
+#number { font-size: 2.6rem; font-weight: bold; letter-spacing: .15em; min-height: 1.3em; margin: .3rem 0 1rem; }
+.buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .7rem; }
+button, select { font: inherit; font-size: 1.2rem; }
+button { min-height: 4.2rem; padding: .6rem 1rem; border-radius: .7rem; border: 2px solid #1b3a5c; background: #1b3a5c; color: #fff; }
+button:disabled { opacity: .45; }
+button:focus-visible, select:focus-visible, summary:focus-visible, li:focus-visible { outline: 4px solid #f5a623; outline-offset: 3px; }
+#scan.on { background: #9b1c1c; border-color: #9b1c1c; }
+details { margin-top: 1.2rem; font-size: 1.1rem; }
+summary { font-size: 1.25rem; padding: .5rem 0; cursor: pointer; }
+#list li { font-size: 1.35rem; padding: .3rem 0; }
+footer { max-width: 52rem; margin: 2rem auto 1rem; padding: 0 1rem; font-size: .95rem; opacity: .85; }
+a { color: inherit; }
+.camera { position: relative; margin-top: 1rem; max-width: 30rem; }
+.camera video, .camera canvas { width: 100%; display: block; }
+.camera canvas { position: absolute; inset: 0; height: 100%; }

@@ -1,0 +1,9 @@
+{
+  "name": "ส่องเลขสลาก",
+  "short_name": "ส่องเลขสลาก",
+  "lang": "th",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b3a5c"
+}
