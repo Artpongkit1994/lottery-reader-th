@@ -22,3 +22,23 @@ a { color: inherit; }
 .camera { position: relative; margin-top: 1rem; max-width: 30rem; }
 .camera video, .camera canvas { width: 100%; display: block; }
 .camera canvas { position: absolute; inset: 0; height: 100%; }
+.cam-bar, #cam-stop { display: none; }
+
+/* สายตาเลือนราง: ตอนส่องกล้อง ภาพกล้องเต็มจอ เลขตัวใหญ่ด้านบน ข้อความบอกทิศด้านล่าง ปุ่มหยุดใหญ่ */
+body.lowvision.scanning { overflow: hidden; }
+body.lowvision.scanning .camera {
+  position: fixed; inset: 0; z-index: 10; margin: 0; max-width: none; background: #000;
+}
+body.lowvision.scanning .camera video,
+body.lowvision.scanning .camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+body.lowvision.scanning .cam-bar {
+  display: block; position: absolute; left: 0; right: 0; z-index: 11; padding: .4rem .8rem;
+  background: rgba(0, 0, 0, .78); color: #ffd400; text-align: center; font-weight: bold;
+}
+body.lowvision.scanning .cam-top { top: 0; font-size: clamp(1.7rem, 7.5vw, 4rem); letter-spacing: .05em; min-height: 1.3em; }
+body.lowvision.scanning .cam-bottom { bottom: 5.6rem; font-size: clamp(1.2rem, 5vw, 2.2rem); color: #fff; }
+body.lowvision.scanning #cam-stop {
+  display: block; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 12;
+  min-height: 4.2rem; font-size: 1.6rem; font-weight: bold; background: #9b1c1c; border: 3px solid #fff;
+}
+.cam-bar span:empty { display: none; }
