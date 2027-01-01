@@ -42,6 +42,7 @@
     <p><label><input id="guide" type="checkbox" checked> บอกทิศให้เลื่อนกล้อง</label></p>
     <p><label><input id="speak" type="checkbox"> ให้เว็บพูดเอง (ใช้เมื่อไม่ได้เปิดโปรแกรมอ่านหน้าจอ)</label></p>
     <p><label><input id="codes" type="checkbox" checked> ลองอ่านรหัสสี่เหลี่ยมบนสลากเพื่อยืนยันเลข</label></p>
+    <p><label><input id="stats" type="checkbox" checked> ส่งสถิติการใช้งานแบบไม่ระบุตัวตน เพื่อให้ผู้พัฒนารู้ว่ามีคนใช้กี่เครื่อง</label></p>
   </details>
 
   <details>
@@ -53,8 +54,30 @@
       <li>ถ้าอยากรู้ทั้งแผงในครั้งเดียว กดถ่ายทั้งแผง แล้วไล่ฟังรายการผลการอ่านทีละใบ</li>
       <li>ใบที่ถูกทับจนเห็นเลขไม่ครบ เว็บจะไม่เดาเลข แต่จะบอกว่ามีใบที่เห็นไม่ครบ</li>
     </ol>
-    <p>ปุ่มลัดบนคอมพิวเตอร์: Alt+1 เริ่มหรือหยุดกล้อง, Alt+2 อ่านซ้ำ, Alt+3 ถ่ายทั้งแผง, Alt+4 เลือกรูป, Alt+5 ไฟฉาย, Alt+6 รูปแบบการอ่าน, Alt+7 ไปที่รายการผลทั้งแผง</p>
+    <p>ปุ่มลัดบนคอมพิวเตอร์: Alt+1 เริ่มหรือหยุดกล้อง, Alt+2 อ่านซ้ำ, Alt+3 ถ่ายทั้งแผง, Alt+4 เลือกรูป, Alt+5 ไฟฉาย, Alt+6 รูปแบบการอ่าน, Alt+7 ไปที่รายการผลทั้งแผง, Alt+8 ช่องความคิดเห็น, Alt+9 คัดลอกเบอร์พร้อมเพย์</p>
   </details>
+
+  <section aria-labelledby="h-feedback">
+    <h2 id="h-feedback">ส่งความคิดเห็นเพื่อพัฒนาเว็บ</h2>
+    <p>
+      <label for="fb-text">ความคิดเห็น ปัญหาที่พบ หรือสิ่งที่อยากให้เพิ่ม (Alt+8)</label><br>
+      <textarea id="fb-text" data-key="Digit8" rows="5" maxlength="2000"></textarea>
+    </p>
+    <p>
+      <label for="fb-contact">ช่องทางติดต่อกลับ ถ้าอยากให้ผู้พัฒนาตอบ (ไม่ใส่ก็ได้)</label><br>
+      <input id="fb-contact" type="text" maxlength="200" autocomplete="off">
+    </p>
+    <p><label><input id="fb-device" type="checkbox" checked> แนบข้อมูลอุปกรณ์ เช่น ประเภทเครื่อง เบราว์เซอร์ และความเร็วในการอ่าน (ไม่มีข้อมูลส่วนตัว)</label></p>
+    <p><button id="fb-send" type="button">ส่งความคิดเห็น</button></p>
+    <p id="fb-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="h-donate">
+    <h2 id="h-donate">สนับสนุนผู้พัฒนา</h2>
+    <p>เว็บนี้ใช้ได้ฟรี ถ้าอยากสนับสนุนค่าพัฒนา โอนผ่านพร้อมเพย์ได้ จะสนับสนุนหรือไม่ก็ได้</p>
+    <p id="pp-line">พร้อมเพย์ <span id="pp-number"></span> ชื่อ <span id="pp-name"></span></p>
+    <p><button id="pp-copy" type="button" data-key="Digit9">คัดลอกเบอร์พร้อมเพย์ (Alt+9)</button></p>
+  </section>
 
   <div class="camera" aria-hidden="true">
     <video id="video" playsinline muted></video>

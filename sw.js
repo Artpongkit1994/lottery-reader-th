@@ -2,7 +2,7 @@
 // 1. เก็บไฟล์ไว้ในเครื่อง โหลดครั้งแรกแล้วใช้ต่อได้แม้ไม่มีอินเทอร์เน็ต
 // 2. เติมหัว COOP/COEP ให้ทุกไฟล์ เพราะ GitHub Pages ตั้งหัวเองไม่ได้ ตัวอ่านเลขจะได้ใช้หลายเธรด
 // build.mjs ใส่ VERSION และ FILES ให้ทุกครั้งที่สร้างใหม่ เบราว์เซอร์จึงรู้ว่ามีรุ่นใหม่
-const VERSION = 'eac49d66da8d';
+const VERSION = 'd417695e8d3c';
 const FILES = ["./","THIRD_PARTY_NOTICES.txt","js/app.js","js/ocr-worker.js","manifest.webmanifest","models/PP-OCRv6_tiny_det.tar","models/PP-OCRv6_tiny_rec.tar","ort/ort-wasm-simd-threaded.mjs","ort/ort-wasm-simd-threaded.wasm","style.css","zxing/zxing_reader.wasm"];
 const CACHE = 'lotto-' + VERSION;
 
