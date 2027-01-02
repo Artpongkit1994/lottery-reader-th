@@ -16,6 +16,10 @@ button:focus-visible, select:focus-visible, summary:focus-visible, li:focus-visi
 .button-link:focus-visible { outline: 4px solid #f5a623; outline-offset: 3px; }
 details { margin-top: 1.2rem; font-size: 1.1rem; }
 /* ประกาศอัปเดต ใต้ข้อความสถานะ: ยังไม่อ่านมีกรอบสีเด่น */
+#welcome { border: 3px solid #1b3a5c; border-radius: .7rem; padding: .4rem 1rem 1rem; margin: 0 0 1rem; font-size: 1.15rem; }
+#welcome h2:focus { outline: none; }
+.welcome-buttons { display: grid; gap: .7rem; }
+.welcome-buttons button { text-align: start; font-size: 1.25rem; }
 #news { margin: .2rem 0 .8rem; }
 #news.new > summary { border: 3px solid #b45309; border-radius: .7rem; padding: .5rem .8rem; font-weight: bold; }
 #news .news-date { font-size: 1.2rem; margin: .8rem 0 .3rem; }
