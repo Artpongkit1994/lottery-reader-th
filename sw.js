@@ -3,8 +3,8 @@
 // 2. เติมหัว COOP/COEP ให้ทุกไฟล์ เพราะ GitHub Pages ตั้งหัวเองไม่ได้ ตัวอ่านเลขจะได้ใช้หลายเธรด
 // build.mjs ใส่ VERSION และ FILES (ชื่อไฟล์ -> รหัสเนื้อไฟล์) ให้ทุกครั้งที่สร้างใหม่
 // เวลามีรุ่นใหม่ โหลดใหม่เฉพาะไฟล์ที่เปลี่ยน ไฟล์ใหญ่ที่ไม่เปลี่ยน (ตัวอ่านเลข โมเดล) ใช้ของเดิมต่อ
-const VERSION = 'a9a96d7005e4';
-const FILES = {"THIRD_PARTY_NOTICES.txt":"b04a210dbb","./":"e6fbcbf9b5","js/app.js":"71d25b506c","js/ocr-worker.js":"36707279f5","manifest.webmanifest":"399b951b60","models/PP-OCRv6_tiny_det.tar":"1393069136","models/PP-OCRv6_tiny_rec.tar":"4c8318eb49","ort/ort-wasm-simd-threaded.mjs":"15c3086f3c","ort/ort-wasm-simd-threaded.wasm":"2d9c0f24c8","style.css":"1b8efd0603","zxing/zxing_reader.wasm":"29189ae825"};
+const VERSION = '05e9962704c1';
+const FILES = {"THIRD_PARTY_NOTICES.txt":"b04a210dbb","./":"4010041313","js/app.js":"a45ef3d7cd","js/ocr-worker.js":"36707279f5","manifest.webmanifest":"399b951b60","models/PP-OCRv6_tiny_det.tar":"1393069136","models/PP-OCRv6_tiny_rec.tar":"4c8318eb49","ort/ort-wasm-simd-threaded.mjs":"15c3086f3c","ort/ort-wasm-simd-threaded.wasm":"2d9c0f24c8","style.css":"314e2ff58e","zxing/zxing_reader.wasm":"29189ae825"};
 const CACHE = 'lotto-files';
 
 const scope = () => self.registration.scope;
